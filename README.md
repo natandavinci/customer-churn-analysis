@@ -1,6 +1,6 @@
 # 📊 Customer Churn Analysis
 
-This project focuses on analyzing customer data to identify the main factors behind service cancellations (churn) and support data-driven decision-making to improve customer retention.
+This project focuses on analyzing customer data to identify the main drivers of churn and propose data-driven strategies to reduce customer cancellations.
 
 ---
 
@@ -8,21 +8,21 @@ This project focuses on analyzing customer data to identify the main factors beh
 
 The goal of this project is to:
 
-- Understand why customers are cancelling the service
-- Identify patterns and key drivers of churn
-- Provide insights that can help reduce customer loss
+- Identify key factors that lead customers to cancel their service
+- Understand behavioral patterns associated with churn
+- Propose actionable strategies to improve customer retention
 
 ---
 
 ## 🧠 Business Context
 
-A company with over 800,000 customers identified that a large portion of its user base has become inactive due to service cancellation.
+A company with over 800,000 customers noticed a high churn rate across its user base.
 
-This project aims to analyze the available data and answer:
+This project analyzes customer data to answer:
 
-- What factors are most related to customer churn?
-- What behaviors indicate a higher probability of cancellation?
-- What actions can reduce churn?
+- What causes customers to cancel?
+- Which behaviors indicate high churn risk?
+- How can the company reduce cancellations?
 
 ---
 
@@ -37,71 +37,96 @@ This project aims to analyze the available data and answer:
 ## 📂 Dataset
 
 - Source: CSV file
-- Size: ~[ADD NUMBER] records
-- Features include: customer profile, subscription details, usage patterns, and cancellation status
-
-📌 **Dataset file:** `data/customers.csv`
+- Data includes:
+  - Contract type
+  - Call center interactions
+  - Payment delays
+  - Cancellation status
 
 ---
 
-## 🔍 Data Analysis Process
+## 🔍 Analysis Process
 
-### 1. Data Loading
-- Reading CSV file using Pandas
-
-### 2. Data Cleaning
+### 1. Data Cleaning
 - Handling missing values
 - Adjusting data types
-- Removing inconsistencies
+- Filtering inconsistent data
 
-### 3. Exploratory Data Analysis (EDA)
-- Identifying distributions
-- Comparing churn vs non-churn groups
-- Detecting patterns and correlations
+### 2. Exploratory Data Analysis (EDA)
+- Churn distribution analysis
+- Behavioral pattern identification
+- Feature-based comparisons
+
+### 3. Data Filtering Simulation
+- Simulated business rules to reduce churn
+- Measured impact of interventions
 
 ---
 
 ## 📊 Visual Analysis
 
-### 📌 Churn Distribution
-<!-- ADD IMAGE HERE -->
-![Churn Distribution](./assets/churn_distribution.png)
+### 📌 Churn by Contract Type
+![Churn by Contract](./assets/graphic-1.png)
 
 ---
 
-### 📌 Churn by Category (e.g., Contract Type)
-<!-- ADD IMAGE HERE -->
-![Churn by Category](./assets/churn_by_category.png)
+### 📌 Churn vs Call Center Interactions
+![Call Center Analysis](./assets/graphic-2.png)
 
 ---
 
-### 📌 Other Relevant Insights
-<!-- ADD IMAGE HERE -->
-![Additional Analysis](./assets/analysis_1.png)
+### 📌 Churn vs Payment Delay
+![Payment Delay Analysis](./assets/graphic-3.png)
 
 ---
 
 ## 💡 Key Insights
 
-<!-- WRITE YOUR INSIGHTS HERE -->
-
-- Insight 1: [Example: Customers with monthly contracts show higher churn rates]
-- Insight 2:
-- Insight 3:
+- Customers with **monthly contracts** have a significantly higher churn rate  
+- Customers who contact the call center **more than 4 times always cancel**  
+- Customers with **payment delays greater than 20 days always cancel**  
 
 ---
 
-## 📈 Conclusion
+## 🚨 Proposed Actions
 
-<!-- WRITE YOUR CONCLUSION HERE -->
+Based on the analysis, the following strategies were defined:
 
-Summarize what the data reveals and how it can help the business reduce churn.
+- Offer incentives for **annual and quarterly contracts**
+- Create a **priority support team** for customers with 3+ call center interactions
+- Trigger alerts when:
+  - Customer has **15+ days of payment delay**
+  - Customer contacts support multiple times
 
 ---
 
-## 🔧 How to Run
+## 📈 Impact Simulation
 
-1. Clone the repository:
+After applying the proposed filters:
 
-```bash
-git clone https://github.com/your-username/customer-churn-analysis.git
+- Excluded high-risk scenarios:
+  - Monthly contracts
+  - Call center interactions > 4
+  - Payment delay > 20 days
+
+### ✅ Result:
+
+- Churn reduced from **57% → 18%**
+
+This demonstrates the potential impact of proactive interventions.
+
+---
+
+## 🧪 Code Example (Filtering Strategy)
+
+```python
+# Filtering high-risk scenarios
+
+# Remove monthly contracts
+table = table[table["duracao_contrato"] != "Monthly"]
+
+# Limit call center interactions
+table = table[table["ligacoes_callcenter"] <= 4]
+
+# Limit payment delay
+table = table[table["dias_atraso"] <= 20]
